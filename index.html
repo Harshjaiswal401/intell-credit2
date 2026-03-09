@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelli-Credit | AI Credit Engine</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 3D Parallax Background Shapes -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-cube logo-icon"></i>
+                <h2>Intelli-Credit</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </button>
+                <button class="nav-btn" data-target="ingestor">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Data Ingestor
+                </button>
+                <button class="nav-btn" data-target="workspace">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Research Workspace
+                </button>
+                <button class="nav-btn" data-target="cam">
+                    <i class="fa-solid fa-file-contract"></i> CAM Output
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="user-details">
+                        <span class="user-name">Harsh</span>
+                        <span class="user-role">Credit Manager</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search applications (e.g. Reliance, Tata...)">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn theme-toggle-btn" id="btn-theme-toggle" title="Toggle Dark/Light Mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="icon-btn notification-btn" id="btn-notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="datetime-display" id="datetimeDisplay"></div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <!-- View: Dashboard -->
+                <section id="dashboard" class="view-section active">
+                    <div class="section-header">
+                        <h2>Overview</h2>
+                        <p class="subtitle">Real-time metrics on active loan applications</p>
+                    </div>
+                    
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon blue"><i class="fa-solid fa-briefcase"></i></div>
+                            <div class="kpi-data">
+                                <h3>Active Applications</h3>
+                                <div class="value" id="dash-active-apps">--</div>
+                                <span class="trend positive" id="trend-active-apps"><i class="fa-solid fa-minus"></i> --</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon green"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <div class="kpi-data">
+                                <h3>Processing Time Saved</h3>
+                                <div class="value" id="dash-time-saved">--</div>
+                                <span class="trend positive" id="trend-time-saved"><i class="fa-solid fa-minus"></i> --</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="kpi-data">
+                                <h3>High Risk Alerts</h3>
+                                <div class="value" id="dash-high-risk">--</div>
+                                <span class="trend negative" id="trend-high-risk"><i class="fa-solid fa-minus"></i> --</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-tables scroll-animate">
+                        <div class="card recent-apps-card">
+                            <div class="card-header">
+                                <h3>Recent Corporate Applications</h3>
+                                <button class="btn-text" id="btn-view-all">View All</button>
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Entity Name</th>
+                                            <th>Requested Limit (₹)</th>
+                                            <th>Sector</th>
+                                            <th>Status</th>
+                                            <th>AI Confidence</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-apps-body">
+                                        <!-- Fetched dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View: Data Ingestor -->
+                <section id="ingestor" class="view-section">
+                    <div class="section-header scroll-animate">
+                        <h2>Data Ingestor</h2>
+                        <p class="subtitle">Upload & Processing Hub for multi-format documents</p>
+                    </div>
+                    
+                    <div class="upload-grid scroll-animate">
+                        <!-- Structured Data -->
+                        <div class="upload-card">
+                            <div class="card-header">
+                                <h3>Structured Data</h3>
+                                <span class="tag">GST, ITRs, Bank Statements</span>
+                            </div>
+                            <div class="drop-zone" id="structuredDrop">
+                                <i class="fa-solid fa-file-invoice-dollar drop-icon"></i>
+                                <p>Drag & Drop files here</p>
+                                <span>or <button class="btn-link">browse files</button></span>
+                                <p class="file-hints">Supported: .xlsx, .csv, .pdf (Bank Statements)</p>
+                            </div>
+                            <!-- Simulation of an active upload -->
+                            <div class="upload-progress-item">
+                                <div class="file-info">
+                                    <i class="fa-solid fa-file-excel"></i>
+                                    <span>GSTR_2A_vs_3B_AdityaAuto.xlsx</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar-wrap"><div class="progress-fill green" style="width: 100%;"></div></div>
+                                    <span class="status-text green-text">100% Extracted</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Unstructured Data -->
+                        <div class="upload-card">
+                            <div class="card-header">
+                                <h3>Unstructured Data</h3>
+                                <span class="tag">Annual Reports, Board Minutes</span>
+                            </div>
+                            <div class="drop-zone" id="unstructuredDrop">
+                                <i class="fa-solid fa-file-pdf drop-icon"></i>
+                                <p>Drag & Drop files here</p>
+                                <span>or <button class="btn-link">browse files</button></span>
+                                <p class="file-hints">Supported: .pdf, .docx (Scans supported via OCR)</p>
+                            </div>
+                            
+                            <div class="upload-progress-item">
+                                <div class="file-info">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                    <span>Annual_Report_FY23.pdf</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar-wrap"><div class="progress-fill animated blue" style="width: 65%;"></div></div>
+                                    <span class="status-text">NLP Processing... 65%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-status scroll-animate">
+                        <h3><i class="fa-solid fa-microchip"></i> Engine Pipeline Status</h3>
+                        <div class="pipeline-metrics">
+                            <div class="metric"><span class="label">OCR Accuracy</span> <span class="val">98.4%</span></div>
+                            <div class="metric"><span class="label">Fraud Checks (CIBIL Commercial)</span> <span class="val success">Passed</span></div>
+                            <div class="metric"><span class="label">RBI Defaulter List</span> <span class="val success">Clear</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View: Research Workspace -->
+                <section id="workspace" class="view-section split-view">
+                    <div class="split-panel left-panel scroll-animate">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-spider"></i> Automated Web Crawl</h3>
+                            <button class="btn-icon" id="btn-refresh-crawl"><i class="fa-solid fa-rotate-right"></i></button>
+                        </div>
+                        <div class="feed-container">
+                            <div class="feed-item warning">
+                                <div class="feed-meta"><span class="source">e-Courts Portal</span> &bull; <span class="time">2 mins ago</span></div>
+                                <h4>Litigation Alert</h4>
+                                <p>Found an active NCLT proceeding (Section 9IBC) filed by an operational creditor against Aditya Auto Components.</p>
+                                <a href="#" class="btn-link text-sm">View full court order</a>
+                            </div>
+                            <div class="feed-item neutral">
+                                <div class="feed-meta"><span class="source">MCA Filings</span> &bull; <span class="time">15 mins ago</span></div>
+                                <h4>Director Change</h4>
+                                <p>Form DIR-12 filed recently showing resignation of independent director Mr. R. Sharma.</p>
+                            </div>
+                            <div class="feed-item positive">
+                                <div class="feed-meta"><span class="source">Sector News (Mint)</span> &bull; <span class="time">1 hr ago</span></div>
+                                <h4>Industry Tailwinds</h4>
+                                <p>Govt announces PLI scheme extension for auto components, likely to boost domestic manufacturing margins by 4-5%.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="split-panel right-panel scroll-animate">
+                        <div class="panel-header">
+                            <h3><i class="fa-regular fa-pen-to-square"></i> Primary Insight Portal</h3>
+                            <button class="btn-primary small" id="btn-save-notes">Save Notes</button>
+                        </div>
+                        <div class="workspace-area">
+                            <p class="helper-text">Add qualitative insights from site visits or management discussions. These are appended to the CAM.</p>
+                            <textarea class="insight-textarea" placeholder="e.g., 'Factory found operating at 40% capacity during site visit on 12th Oct. Management attributes this to supply chain disruptions.'"></textarea>
+                            
+                            <div class="ai-suggestion">
+                                <strong><i class="fa-solid fa-wand-magic-sparkles"></i> AI Context:</strong> 
+                                The NCLT alert in secondary research contradicts the optimistic GST revenue projections. Consider inquiring about this during personal discussion (PD).
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View: CAM Output -->
+                <section id="cam" class="view-section">
+                    <div class="cam-header-toolbar scroll-animate">
+                        <h2>Credit Appraisal Memo (CAM)</h2>
+                        <button class="btn-primary" id="btn-export-cam"><i class="fa-solid fa-file-export"></i> Export CAM to PDF</button>
+                    </div>
+
+                    <div class="cam-content">
+                        <!-- Recommendation Engine Banner -->
+                        <div class="recommendation-banner reject scroll-animate">
+                            <div class="rec-status">
+                                <div class="icon-circle"><i class="fa-solid fa-xmark"></i></div>
+                                <div>
+                                    <h2 class="outcome">Automated Decision: REJECT</h2>
+                                    <p class="confidence">Confidence Score: 88%</p>
+                                </div>
+                            </div>
+                            <div class="rec-metrics">
+                                <div class="rm-item">
+                                    <span class="rm-label">Suggested Limit</span>
+                                    <span class="rm-value">₹ 0 Cr</span>
+                                    <span class="rm-sub">Requested: ₹ 50 Cr</span>
+                                </div>
+                                <div class="rm-item">
+                                    <span class="rm-label">Suggested Risk Premium</span>
+                                    <span class="rm-value">N/A</span>
+                                    <span class="rm-sub">Base rate + Premium</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Explainability Module -->
+                        <div class="explainability-module scroll-animate">
+                            <h3><i class="fa-solid fa-brain"></i> AI Logic Explanation</h3>
+                            <div class="explanation-box">
+                                <p><strong>Primary reason for rejection:</strong> High litigation risk identified in secondary research.</p>
+                                <p class="details">Despite strong cash flows observed in <em>GSTR-2A/3B reconciliation</em> and healthy <em>Bank Statement</em> turnover, an active NCLT Section 9 insolvency petition was found on the <em>e-Courts portal</em>. Furthermore, the recent resignation of an independent director (via <em>MCA filings</em>) raises corporate governance flags. Under current <strong>RBI framework guidelines</strong> for corporate exposure, this represents outside-tolerance risk.</p>
+                            </div>
+                        </div>
+
+                        <!-- Five Cs of Credit -->
+                        <div class="five-cs-grid scroll-animate">
+                            <h3>The Five C's Framework</h3>
+                            <div class="cs-cards">
+                                <div class="c-card danger">
+                                    <div class="c-header"><h4>Character</h4> <span class="score">42/100</span></div>
+                                    <p>High risk due to active NCLT litigation and director resignations.</p>
+                                </div>
+                                <div class="c-card success">
+                                    <div class="c-header"><h4>Capacity</h4> <span class="score">85/100</span></div>
+                                    <p>Strong historical cash flow. DSCR at 1.8x, above sector average.</p>
+                                </div>
+                                <div class="c-card warning">
+                                    <div class="c-header"><h4>Capital</h4> <span class="score">60/100</span></div>
+                                    <p>Moderate equity buffer. Debt-to-Equity stands at 2.1.</p>
+                                </div>
+                                <div class="c-card success">
+                                    <div class="c-header"><h4>Collateral</h4> <span class="score">90/100</span></div>
+                                    <p>Prime industrial real estate offered. LTV calculated at 55%.</p>
+                                </div>
+                                <div class="c-card neutral">
+                                    <div class="c-header"><h4>Conditions</h4> <span class="score">75/100</span></div>
+                                    <p>Positive sector tailwinds (PLI scheme), though macro supply chain issues persist.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Helpdesk Widget -->
+    <div class="ai-widget-container" id="ai-widget">
+        <button class="ai-widget-toggle" id="btn-ai-toggle" style="padding: 0; overflow: hidden; border: 2px solid rgba(255,255,255,0.4);">
+            <img src="ai-avatar.png" alt="Intelli-Assist" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+        </button>
+        <div class="ai-chat-window" id="ai-chat-window">
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                    <img src="ai-avatar.png" alt="AI" style="width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 5px rgba(14, 165, 233, 0.5);"> Intelli-Assist
+                </div>
+                <button class="icon-btn close-chat-btn" id="btn-close-chat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="ai-chat-messages" id="ai-chat-messages">
+                <div class="ai-message system">
+                    Hello! I'm your AI Credit Assistant. How can I help you analyze applications today?
+                </div>
+            </div>
+            <div class="ai-chat-input-area">
+                <input type="text" id="ai-chat-input" placeholder="Ask about CAMs, risks, metrics...">
+                <button id="btn-send-message"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
